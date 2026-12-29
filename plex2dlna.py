@@ -229,6 +229,8 @@ def main():
     sessions = [s for s in sessions if s.get("username") in ALLOWED_USERS]
     if not sessions:
         error_exit("No streams for allowed users")
+    if len(sessions) > 1:
+        error_exit("Multiple allowed Plex streams. Leave only the stream you want to move active.")
 
     session = sessions[0]
     title = session.get("full_title", session.get("title", "Unknown"))
